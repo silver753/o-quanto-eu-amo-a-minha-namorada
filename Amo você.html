@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eu te amo 💙</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(-45deg,
+    #12001f,
+    #2b0047,
+    #4b0082,
+    #6a0dad,
+    #4b0082,
+    #2b0047);
+    background-size: 600% 600%;
+    animation: fundoAnimado 15s ease infinite;
+    color:white;
+    overflow:hidden;
+    height:100vh;
+}
+
+@keyframes fundoAnimado{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.pagina{
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    font-size:2.5em;
+    margin-bottom:30px;
+    text-shadow:
+    0 0 10px #fff,
+    0 0 20px #d8b4ff,
+    0 0 40px #b266ff;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#7b2cff,#b266ff);
+    color:white;
+    font-size:1.2em;
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(178,102,255,0.8);
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 40px rgba(255,255,255,0.8);
+}
+
+#pagina2{
+    display:none;
+    overflow-y:auto;
+}
+
+.texto{
+    max-width:800px;
+    font-size:1.2em;
+    line-height:1.8;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(5px);
+    padding:25px;
+    border-radius:20px;
+}
+
+.coracao{
+    position:fixed;
+    pointer-events:none;
+    font-size:25px;
+    animation:subir 1.5s linear forwards;
+}
+
+@keyframes subir{
+    0%{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+    100%{
+        opacity:0;
+        transform:translateY(-120px) scale(2);
+    }
+}
+
+.coracao-fundo{
+    position:fixed;
+    opacity:0.5;
+    z-index:-1;
+    animation:flutuar linear infinite;
+}
+
+@keyframes flutuar{
+    from{
+        transform:translateY(110vh);
+    }
+    to{
+        transform:translateY(-20vh);
+    }
+}
+
+.eu-te-amo{
+    position:fixed;
+    color:rgba(255,255,255,0.08);
+    font-size:10px;
+    font-weight:bold;
+    pointer-events:none;
+    user-select:none;
+    z-index:-2;
+}
+</style>
+</head>
+<body>
+
+<div class="pagina" id="pagina1">
+    <h1>Eu te amo 💙</h1>
+    <button onclick="abrirCarta()">Aperte para ver</button>
+</div>
+
+<div class="pagina" id="pagina2">
+    <div class="texto">
+
+        <h1>💜 Amor 💜</h1>
+
+        <p>
+        Eu quero que você saiba o quanto eu te amo e o quanto você é importante para mim.
+        Você é uma das melhores coisas que já aconteceram na minha vida, e cada momento ao seu lado se torna especial.
+        </p>
+
+        <br>
+
+        <p>
+        Eu amo o seu sorriso, o seu jeito, a sua voz, o seu carinho e cada detalhe que faz você ser quem é.
+        Você consegue deixar meus dias mais felizes apenas por existir.
+        </p>
+
+        <br>
+
+        <p>
+        Quero que você saiba que sempre estarei aqui por você, nos momentos bons e nos difíceis.
+        Você é alguém que ocupa um lugar enorme no meu coração, e eu sou muito grato por ter você na minha vida.
+        </p>
+
+        <br>
+
+        <p>
+        Eu te amo mais do que palavras conseguem explicar. Você é muito especial para mim, e eu espero continuar criando memórias incríveis ao seu lado.
+        </p>
+
+        <br>
+
+        <h2>💜 Eu te amo infinitamente 💜</h2>
+
+        <br><br>
+
+        <h3>- Escrito Mz para Milly 💙</h3>
+
+    </div>
+</div>
+
+<script>
+
+// EU TE AMO espalhado pela tela
+for(let i = 0; i < 350; i++){
+
+    let texto = document.createElement("div");
+
+    texto.className = "eu-te-amo";
+    texto.innerHTML = "EU TE AMO";
+
+    texto.style.left = Math.random() * 100 + "vw";
+    texto.style.top = Math.random() * 100 + "vh";
+
+    texto.style.transform =
+    `rotate(${Math.random()*360}deg)`;
+
+    document.body.appendChild(texto);
+}
+
+// Corações no fundo
+for(let i = 0; i < 100; i++){
+
+    let coracao = document.createElement("div");
+
+    coracao.className = "coracao-fundo";
+
+    coracao.innerHTML =
+    Math.random() > 0.2  ? "🤍" : "💜";
+
+    coracao.style.left =
+    Math.random() * 100 + "vw";
+
+    coracao.style.fontSize =
+    (Math.random() * 30 + 15) + "px";
+
+    coracao.style.animationDuration =
+    (Math.random() * 10 + 8) + "s";
+
+    document.body.appendChild(coracao);
+}
+
+// Corações ao clicar
+document.addEventListener("click", function(e){
+
+    for(let i = 0; i < 1; i++){
+
+        let coracao = document.createElement("div");
+
+        coracao.classList.add("coracao");
+
+        coracao.innerHTML =
+        Math.random() > 0.2  ? "🤍" : "💜";
+
+        coracao.style.left =
+        (e.clientX + (Math.random()*80-40)) + "px";
+
+        coracao.style.top =
+        (e.clientY + (Math.random()*80-40)) + "px";
+
+        document.body.appendChild(coracao);
+
+        setTimeout(() => {
+            coracao.remove();
+        }, 1500);
+    }
+});
+
+// Abrir carta
+function abrirCarta(){
+    document.getElementById("pagina1").style.display = "none";
+    document.getElementById("pagina2").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
